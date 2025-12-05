@@ -1,0 +1,123 @@
+﻿<ContentPage
+    x:Class="AlarmApp.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Name="ThisPage"
+    Title="Будильники">
+
+    <Grid Padding="20" RowDefinitions="Auto,*,Auto">
+        <!-- Хедер -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <VerticalStackLayout>
+                <Label Text="NEON CLOCK"
+               FontSize="14"
+               TextColor="{StaticResource CpTextSecondary}" />
+                <Label Text="Будильники"
+               FontSize="32"
+               FontAttributes="Bold"
+               TextColor="{StaticResource CpNeonCyan}" />
+            </VerticalStackLayout>
+
+            <!-- просто отображаем иконку/текст, без x:Static -->
+            <Border Grid.Column="1"
+            Background="{StaticResource CpNeonGradient}"
+            StrokeShape="RoundRectangle 16"
+            Padding="10,4"
+            VerticalOptions="Center">
+                <Label Text="NOW"
+               FontSize="18"
+               TextColor="Black" />
+            </Border>
+        </Grid>
+
+        <!-- Список будильников -->
+        <CollectionView
+            Grid.Row="1"
+            x:Name="AlarmsCollectionView"
+            ItemsSource="{Binding Alarms}"
+            Margin="0,10,0,10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Удалить"
+                                           BackgroundColor="{StaticResource CpDanger}"
+                                           IconImageSource="trash.png"
+                                           Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.DeleteAlarmCommand}"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border Style="{StaticResource CpCardBorder}">
+                            <Grid ColumnDefinitions="*,Auto,Auto"
+                                  RowDefinitions="Auto,Auto">
+                                <!-- Название + описание -->
+                                <VerticalStackLayout Grid.RowSpan="2" Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Title}"
+                                           FontSize="20"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding Description}"
+                                           FontSize="13"
+                                           TextColor="{StaticResource CpTextSecondary}"
+                                           MaxLines="2"
+                                           LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+
+                                <!-- Время -->
+                                <Label Grid.Row="0"
+                                       Grid.Column="1"
+                                       Text="{Binding Time, StringFormat='{}{0:HH\\:mm}'}"
+                                       FontSize="42"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource CpNeonPurple}"
+                                       HorizontalOptions="End" />
+
+                                <!-- Вкл/выкл -->
+                                <Switch Grid.Row="1"
+                                        Grid.Column="1"
+                                        IsToggled="{Binding IsEnabled}">
+                                    <Switch.Behaviors>
+                                        <toolkit:EventToCommandBehavior
+                                            EventName="Toggled"
+                                            Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.ToggleAlarmCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    </Switch.Behaviors>
+                                </Switch>
+
+                                <!-- Метка повторения -->
+                                <Label Grid.Row="1"
+                                       Grid.Column="2"
+                                       Text="{Binding IsRepeating, StringFormat='повтор'}"
+                                       FontSize="12"
+                                       TextColor="{StaticResource CpNeonCyan}"
+                                       HorizontalOptions="End"
+                                       IsVisible="{Binding IsRepeating}" />
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Плавающая кнопка -->
+        <Grid Grid.Row="2">
+            <Button
+                Text="＋"
+                Command="{Binding AddAlarmCommand}"
+                Background="{StaticResource CpNeonGradient}"
+                TextColor="Black"
+                FontSize="32"
+                CornerRadius="32"
+                WidthRequest="72"
+                HeightRequest="72"
+                HorizontalOptions="End"
+                VerticalOptions="End">
+                <Button.Shadow>
+                    <Shadow Brush="#00F6FF88" Radius="30" Offset="0,10" Opacity="1" />
+                </Button.Shadow>
+            </Button>
+        </Grid>
+    </Grid>
+</ContentPage>

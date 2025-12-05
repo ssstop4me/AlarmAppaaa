@@ -1,0 +1,84 @@
+﻿<ContentPage
+    x:Class="AlarmApp.Views.TimerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Таймер">
+
+    <Grid Padding="24" RowDefinitions="Auto,*,Auto">
+        <!-- Переключатель режимов -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,*">
+            <Button Text="Таймер"
+                    Command="{Binding SetModeCommand}"
+                    CommandParameter="Timer"
+                    BackgroundColor="{Binding TimerButtonColor}"
+                    TextColor="White"
+                    CornerRadius="18"
+                    Margin="0,0,6,0" />
+            <Button Text="Секундомер"
+                    Command="{Binding SetModeCommand}"
+                    CommandParameter="Stopwatch"
+                    BackgroundColor="{Binding StopwatchButtonColor}"
+                    TextColor="White"
+                    CornerRadius="18"
+                    Margin="6,0,0,0" />
+        </Grid>
+
+        <!-- Центральное неоновое время -->
+        <Grid Grid.Row="1" RowDefinitions="Auto,Auto" RowSpacing="20">
+            <Border Style="{StaticResource CpCardBorder}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Padding="30,24">
+                <Label Text="{Binding DisplayTime}"
+                       FontSize="44"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource CpNeonCyan}"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+
+            <!-- Ввод времени для таймера -->
+            <HorizontalStackLayout Grid.Row="1"
+                                   Spacing="12"
+                                   HorizontalOptions="Center">
+                <Border Style="{StaticResource CpCardBorder}" Padding="10">
+                    <Entry WidthRequest="60"
+                           Keyboard="Numeric"
+                           Text="{Binding TimerHours}"
+                           HorizontalTextAlignment="Center"
+                           FontSize="18"
+                           Placeholder="ч" />
+                </Border>
+                <Border Style="{StaticResource CpCardBorder}" Padding="10">
+                    <Entry WidthRequest="60"
+                           Keyboard="Numeric"
+                           Text="{Binding TimerMinutes}"
+                           HorizontalTextAlignment="Center"
+                           FontSize="18"
+                           Placeholder="м" />
+                </Border>
+                <Border Style="{StaticResource CpCardBorder}" Padding="10">
+                    <Entry WidthRequest="60"
+                           Keyboard="Numeric"
+                           Text="{Binding TimerSeconds}"
+                           HorizontalTextAlignment="Center"
+                           FontSize="18"
+                           Placeholder="с" />
+                </Border>
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- Кнопки управления -->
+        <HorizontalStackLayout Grid.Row="2"
+                       Spacing="18"
+                       HorizontalOptions="Center">
+            <Button Text="Старт"
+            Command="{Binding StartCommand}" />
+            <Button Text="Пауза"
+            Command="{Binding PauseCommand}"
+            BackgroundColor="#33334A" />
+            <Button Text="Сброс"
+            Command="{Binding ResetCommand}"
+            BackgroundColor="#222233" />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

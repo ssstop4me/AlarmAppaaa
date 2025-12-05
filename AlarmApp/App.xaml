@@ -1,0 +1,60 @@
+﻿<Application x:Class="AlarmApp.App"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Цвета -->
+            <Color x:Key="CpBackground">#050510</Color>
+            <Color x:Key="CpCard">#15152A</Color>
+            <Color x:Key="CpNeonPurple">#C724FF</Color>
+            <Color x:Key="CpNeonCyan">#00F6FF</Color>
+            <Color x:Key="CpNeonPink">#FF2F92</Color>
+            <Color x:Key="CpTextPrimary">#FFFFFF</Color>
+            <Color x:Key="CpTextSecondary">#8A8AAE</Color>
+            <Color x:Key="CpDanger">#FF3355</Color>
+
+            <!-- Градиенты -->
+            <LinearGradientBrush x:Key="CpNeonGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#C724FF" Offset="0.0" />
+                <GradientStop Color="#00F6FF" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="CpButtonGradient" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#FF2F92" Offset="0.0" />
+                <GradientStop Color="#C724FF" Offset="1.0" />
+            </LinearGradientBrush>
+
+            <!-- Общие стили -->
+            <Style TargetType="ContentPage">
+                <Setter Property="BackgroundColor" Value="{StaticResource CpBackground}" />
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource CpTextPrimary}" />
+            </Style>
+
+            <Style TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource CpButtonGradient}" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="CornerRadius" Value="18" />
+                <Setter Property="HeightRequest" Value="56" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <!-- Карточки -->
+            <Style x:Key="CpCardBorder" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource CpCard}" />
+                <Setter Property="Stroke" Value="#40FFFFFF" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="Margin" Value="0,6" />
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#C724FF55" Radius="25" Offset="0,12" Opacity="0.9" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
